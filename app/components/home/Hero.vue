@@ -2,15 +2,19 @@
   <section
     class="relative isolate flex min-h-[calc(100dvh-4.25rem)] flex-col justify-end overflow-hidden pb-6 pt-20 md:min-h-[calc(100dvh-4.5rem)] md:pb-8 md:pt-24"
   >
-    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div
+      class="pointer-events-none absolute top-0 left-1/2 z-0 h-full w-screen -translate-x-1/2"
+      aria-hidden="true"
+    >
       <div
-        class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_38%,rgb(91_61_143_/_0.32),transparent_72%)]"
+        class="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_38%,rgb(91_61_143_/_0.16),transparent_70%)]"
       />
 
       <div
-        class="absolute top-[46%] left-1/2 size-[min(96vw,40rem)] -translate-x-1/2 -translate-y-1/2 animate-drift opacity-60"
+        class="absolute top-[-120px] left-[66%] size-[min(96vw,40rem)] -translate-x-1/2 -translate-y-1/4 opacity-28"
+        id="triangle"
       >
-        <svg viewBox="0 0 400 400" class="size-full text-gold/30">
+        <svg viewBox="0 0 400 400" class="size-full text-gold/28">
           <circle cx="200" cy="200" r="148" fill="none" stroke="currentColor" stroke-width="0.6" />
           <circle cx="200" cy="200" r="118" fill="none" stroke="currentColor" stroke-width="0.45" />
           <circle cx="200" cy="200" r="88" fill="none" stroke="currentColor" stroke-width="0.35" />
@@ -29,13 +33,22 @@
         </svg>
       </div>
 
-      <!-- Dual craft animates behind the portrait -->
       <HomeCraftTwin class="z-0" />
+
+      <!-- Drawing without upper hands / background lines -->
+      <HomeDrawingScene
+        class="z-[5]"
+        bloom="soft"
+        mask="wide"
+        :floor-fade="false"
+        :exclude="blendOmitLayers"
+        :spread-x="blendSpreadX"
+      />
 
       <img
         src="/images/character-portrait.webp"
         alt=""
-        class="absolute top-[-8%] left-1/2 z-10 h-[118%] w-auto max-w-none -translate-x-1/2 scale-110 object-cover object-[center_8%] opacity-[0.62] mix-blend-lighten [mask-image:radial-gradient(ellipse_48%_52%_at_50%_32%,black_28%,transparent_70%)] sm:opacity-[0.78] md:h-[122%]"
+        class="portrait-flicker absolute top-[-8%] left-1/2 z-10 h-[118%] w-auto max-w-none -translate-x-1/2 scale-110 object-cover object-[center_8%] mix-blend-lighten [mask-image:radial-gradient(ellipse_50%_54%_at_50%_32%,black_42%,rgb(0_0_0_/_0.85)_62%,transparent_78%)] md:h-[122%]"
       >
 
       <div
@@ -84,7 +97,59 @@
 </template>
 
 <script setup lang="ts">
+import { blendOmitLayers, blendSpreadX } from '~/data/drawing'
 import { identity } from '~/utils/realms'
 
 const { t } = useI18n()
 </script>
+
+<style scoped>
+.portrait-flicker {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-flicker {
+    opacity: 0.84;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-flicker {
+    animation: portrait-flicker 1.35s steps(1, end) 180ms both;
+  }
+}
+
+@keyframes portrait-flicker {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  16% {
+    opacity: 0.1;
+  }
+  26% {
+    opacity: 0.7;
+  }
+  34% {
+    opacity: 0.22;
+  }
+  46% {
+    opacity: 0.82;
+  }
+  56% {
+    opacity: 0.4;
+  }
+  68% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0.84;
+  }
+}
+</style>

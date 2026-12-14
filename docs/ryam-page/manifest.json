@@ -1,0 +1,134 @@
+{
+  "canvas": {
+    "width": 1928,
+    "height": 2560
+  },
+  "layers": [
+    {
+      "name": "id-card",
+      "file": "layers/id-card.png",
+      "x": 168,
+      "y": 312,
+      "width": 497,
+      "height": 393,
+      "z": 90
+    },
+    {
+      "name": "microphone",
+      "file": "layers/microphone.png",
+      "x": 328,
+      "y": 1742,
+      "width": 132,
+      "height": 166,
+      "z": 95
+    },
+    {
+      "name": "green-rain",
+      "file": "layers/green-rain.png",
+      "x": 299,
+      "y": 0,
+      "width": 1118,
+      "height": 2459,
+      "z": 10
+    },
+    {
+      "name": "ruler-and-hand",
+      "file": "layers/ruler-and-hand.png",
+      "x": 890,
+      "y": 0,
+      "width": 878,
+      "height": 922,
+      "z": 80
+    },
+    {
+      "name": "title-dawn",
+      "file": "layers/title-dawn.png",
+      "x": 75,
+      "y": 914,
+      "width": 468,
+      "height": 816,
+      "z": 30
+    },
+    {
+      "name": "words-sex-love-power",
+      "file": "layers/words-sex-love-power.png",
+      "x": 150,
+      "y": 1730,
+      "width": 467,
+      "height": 463,
+      "z": 31
+    },
+    {
+      "name": "notes-love-death",
+      "file": "layers/notes-love-death.png",
+      "x": 1366,
+      "y": 498,
+      "width": 515,
+      "height": 1392,
+      "z": 32
+    },
+    {
+      "name": "arm-left-lower",
+      "file": "layers/arm-left-lower.png",
+      "x": 332,
+      "y": 1111,
+      "width": 386,
+      "height": 739,
+      "z": 40
+    },
+    {
+      "name": "arm-left-raised",
+      "file": "layers/arm-left-raised.png",
+      "x": 364,
+      "y": 590,
+      "width": 381,
+      "height": 482,
+      "z": 41
+    },
+    {
+      "name": "arm-right-raised",
+      "file": "layers/arm-right-raised.png",
+      "x": 1140,
+      "y": 520,
+      "width": 381,
+      "height": 523,
+      "z": 42
+    },
+    {
+      "name": "figure-small",
+      "file": "layers/figure-small.png",
+      "x": 649,
+      "y": 619,
+      "width": 573,
+      "height": 758,
+      "z": 60
+    },
+    {
+      "name": "torso-and-mask",
+      "file": "layers/torso-and-mask.png",
+      "x": 522,
+      "y": 1645,
+      "width": 1297,
+      "height": 873,
+      "z": 70
+    },
+    {
+      "name": "figure-large",
+      "file": "layers/figure-large.png",
+      "x": 648,
+      "y": 989,
+      "width": 1063,
+      "height": 1030,
+      "z": 50
+    },
+    {
+      "name": "background-sketch",
+      "file": "layers/background-sketch.png",
+      "x": 35,
+      "y": 0,
+      "width": 1870,
+      "height": 2509,
+      "z": 5
+    }
+  ]
+}

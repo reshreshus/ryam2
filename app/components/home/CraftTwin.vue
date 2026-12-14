@@ -28,7 +28,7 @@
 
     <!-- Hand drawing — ghosts from behind the right shoulder -->
     <div
-      class="absolute top-[20%] right-[max(0.5rem,calc(50%-28rem))] w-[min(38vw,15rem)] rotate-2 opacity-40 mix-blend-screen sm:top-[16%] sm:opacity-50 md:right-[max(1rem,calc(50%-30rem))]"
+      class="absolute top-[20%] [max(2.5rem,calc(50%-22rem))] w-[min(38vw,15rem)] rotate-2 opacity-40 mix-blend-screen sm:top-[5%] sm:opacity-50 md:right-[max(1rem,calc(50%-28.5rem))]"
     >
       <svg
         viewBox="0 0 160 120"
