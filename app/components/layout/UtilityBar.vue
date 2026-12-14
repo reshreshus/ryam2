@@ -10,12 +10,12 @@
       </span>
     </div>
 
-    <time
+    <!-- <time
       class="hidden min-w-[2.6rem] font-mono text-micro tracking-[0.12em] sm:inline"
       :datetime="iso"
     >
       {{ clock }}
-    </time>
+    </time> -->
 
     <LayoutLocaleSwitcher />
 
