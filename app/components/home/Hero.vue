@@ -1,6 +1,6 @@
 <template>
   <section
-    class="relative isolate flex min-h-[calc(100dvh-8.5rem)] flex-col justify-end overflow-hidden pb-6 pt-4 md:min-h-[calc(100dvh-7.5rem)] md:pb-8 md:pt-2"
+    class="relative isolate flex min-h-[calc(100dvh-4.25rem)] flex-col justify-end overflow-hidden pb-6 pt-20 md:min-h-[calc(100dvh-4.5rem)] md:pb-8 md:pt-24"
   >
     <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div
@@ -35,7 +35,7 @@
       <img
         src="/images/character-portrait.webp"
         alt=""
-        class="absolute top-[-18%] left-1/2 z-10 h-[110%] w-auto max-w-none -translate-x-1/2 scale-110 object-cover object-[center_12%] opacity-[0.62] mix-blend-lighten [mask-image:radial-gradient(ellipse_42%_48%_at_50%_36%,black_28%,transparent_68%)] sm:opacity-[0.78] md:h-[115%]"
+        class="absolute top-[-8%] left-1/2 z-10 h-[118%] w-auto max-w-none -translate-x-1/2 scale-110 object-cover object-[center_8%] opacity-[0.62] mix-blend-lighten [mask-image:radial-gradient(ellipse_48%_52%_at_50%_32%,black_28%,transparent_70%)] sm:opacity-[0.78] md:h-[122%]"
       >
 
       <div

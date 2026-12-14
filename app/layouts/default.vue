@@ -17,6 +17,7 @@
     <div class="relative z-10 flex min-h-dvh flex-col">
       <header
         class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8 md:py-5"
+        :class="isHome && 'absolute inset-x-0 top-0 z-30 bg-transparent'"
       >
         <LayoutLogo />
         <LayoutUtilityBar />
