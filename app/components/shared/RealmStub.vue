@@ -1,6 +1,6 @@
 <template>
   <section class="py-10 md:py-16">
-    <p class="eyebrow text-gold">Realm</p>
+    <p class="eyebrow text-gold">{{ t('common.realm') }}</p>
     <h1 class="mt-3 font-display text-title text-parchment-warm md:text-display">
       {{ title }}
     </h1>
@@ -11,7 +11,7 @@
       to="/"
       class="mt-8 inline-flex text-caption text-gold-bright no-underline transition hover:text-gold"
     >
-      ← Return to the entrance
+      {{ t('common.returnHome') }}
     </NuxtLink>
   </section>
 </template>
@@ -21,4 +21,6 @@ defineProps<{
   title: string
   blurb: string
 }>()
+
+const { t } = useI18n()
 </script>

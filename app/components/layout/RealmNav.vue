@@ -1,7 +1,7 @@
 <template>
   <nav
     class="border-t border-violet/30 bg-midnight/70 backdrop-blur-md"
-    aria-label="Realms"
+    :aria-label="t('nav.realms')"
   >
     <ul
       class="mx-auto flex w-full max-w-6xl items-stretch gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] md:justify-between md:gap-2 md:px-6 md:py-3"
@@ -14,7 +14,7 @@
         <NuxtLink
           :to="realm.to"
           class="group flex h-full flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-center text-lavender-muted no-underline transition duration-300 ease-realm hover:bg-indigo/40 hover:text-parchment md:px-3"
-          active-class="!text-gold-bright bg-indigo/35"
+          :class="isActive(realm.to) && '!text-gold-bright bg-indigo/35'"
         >
           <component
             :is="realm.icon"
@@ -23,10 +23,10 @@
             aria-hidden="true"
           />
           <span class="font-sans text-[0.7rem] font-medium tracking-wide md:text-caption">
-            {{ realm.label }}
+            {{ t(`nav.${realm.id}.label`) }}
           </span>
           <span class="hidden font-mono text-[0.6rem] uppercase tracking-[0.12em] text-lavender-muted/80 md:block">
-            {{ realm.blurb }}
+            {{ t(`nav.${realm.id}.blurb`) }}
           </span>
         </NuxtLink>
       </li>
@@ -36,4 +36,7 @@
 
 <script setup lang="ts">
 import { realms } from '~/utils/realms'
+
+const { t } = useI18n()
+const isActive = useRealmActive()
 </script>

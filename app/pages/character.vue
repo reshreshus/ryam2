@@ -8,10 +8,10 @@
           id="resume-heading"
           class="font-mono text-micro uppercase tracking-[0.16em] text-ink-soft"
         >
-          Quick résumé
+          {{ t('character.quickResume') }}
         </h2>
         <p class="mt-2 font-display text-heading text-ink">
-          Full-stack Developer
+          {{ t('identity.role') }}
         </p>
         <ul class="mt-3 flex flex-wrap gap-1.5">
           <li
@@ -31,14 +31,14 @@
             class="inline-flex items-center justify-center gap-2 border border-ink/80 bg-ink px-4 py-2 text-sm font-medium text-parchment-warm no-underline transition duration-300 ease-realm hover:bg-ink-soft"
           >
             <Download class="size-4" :stroke-width="1.8" aria-hidden="true" />
-            Download CV
+            {{ t('character.downloadCv') }}
           </a>
           <p
             v-else
             class="inline-flex items-center justify-center gap-2 border border-dashed border-ink/30 px-4 py-2 text-sm text-ink-soft"
           >
             <FileText class="size-4" :stroke-width="1.8" aria-hidden="true" />
-            CV PDF coming soon
+            {{ t('character.cvSoon') }}
           </p>
           <a
             :href="identity.github"
@@ -46,7 +46,7 @@
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 border border-ink/25 px-4 py-2 text-sm text-ink no-underline transition duration-300 ease-realm hover:border-ink/60"
           >
-            GitHub
+            {{ t('common.github') }}
             <ArrowUpRight class="size-4" :stroke-width="1.8" aria-hidden="true" />
           </a>
         </div>
@@ -56,7 +56,7 @@
     <div class="flex min-w-0 flex-col gap-16">
       <header>
         <p class="eyebrow mb-3 text-gold">
-          Character
+          {{ t('character.eyebrow') }}
         </p>
         <h1
           class="font-display text-[clamp(3rem,9vw,5.5rem)] leading-[0.95] tracking-[0.08em] text-gold-glow"
@@ -64,13 +64,13 @@
           {{ identity.name }}
         </h1>
         <p class="mt-3 font-mono text-caption uppercase tracking-[0.16em] text-lavender">
-          {{ identity.titles }}
+          {{ t('identity.titles') }}
         </p>
         <p class="mt-6 max-w-2xl font-display text-2xl italic leading-snug text-parchment">
-          {{ profile.lore }}
+          {{ t('character.lore') }}
         </p>
         <p class="mt-4 max-w-2xl text-body text-lavender">
-          {{ profile.summary }}
+          {{ t('character.summary') }}
         </p>
 
         <div class="chip-obsidian mt-8 inline-flex items-center gap-3 rounded-md px-4 py-3">
@@ -80,9 +80,9 @@
           />
           <p class="text-sm text-parchment">
             <span class="font-mono text-micro uppercase tracking-[0.14em] text-lavender-muted">
-              {{ currentFocus.mode }} ·
+              {{ t('status.mode') }} ·
             </span>
-            {{ currentFocus.title }}
+            {{ t('status.buildingWaifu') }}
           </p>
         </div>
       </header>
@@ -90,8 +90,8 @@
       <section aria-labelledby="attributes-heading">
         <SharedSectionHeading
           id="attributes-heading"
-          eyebrow="Attributes"
-          title="What the character is made of"
+          :eyebrow="t('character.attributes.eyebrow')"
+          :title="t('character.attributes.title')"
         />
         <div class="grid gap-4 md:grid-cols-2">
           <CharacterAttributeCard
@@ -105,8 +105,8 @@
       <section aria-labelledby="skills-heading">
         <SharedSectionHeading
           id="skills-heading"
-          eyebrow="Skills"
-          title="Technologies"
+          :eyebrow="t('character.skills.eyebrow')"
+          :title="t('character.skills.title')"
         />
         <CharacterSkillGroups />
       </section>
@@ -114,8 +114,8 @@
       <section aria-labelledby="experience-heading">
         <SharedSectionHeading
           id="experience-heading"
-          eyebrow="Experience"
-          title="The path so far"
+          :eyebrow="t('character.experience.eyebrow')"
+          :title="t('character.experience.title')"
         />
         <CharacterExperience />
       </section>
@@ -123,8 +123,8 @@
       <section aria-labelledby="interests-heading">
         <SharedSectionHeading
           id="interests-heading"
-          eyebrow="Interests"
-          title="Beyond the code"
+          :eyebrow="t('character.interests.eyebrow')"
+          :title="t('character.interests.title')"
         />
         <CharacterInterests />
       </section>
@@ -135,10 +135,12 @@
 <script setup lang="ts">
 import { ArrowUpRight, Download, FileText } from '@lucide/vue'
 import { attributes, profile } from '~/data/character'
-import { currentFocus, identity } from '~/utils/realms'
+import { identity } from '~/utils/realms'
+
+const { t } = useI18n()
 
 useSeoMeta({
-  title: 'Character · RYAM',
-  description: profile.summary,
+  title: () => t('character.seoTitle'),
+  description: () => t('character.summary'),
 })
 </script>

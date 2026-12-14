@@ -1,6 +1,10 @@
 <template>
   <SharedRealmStub
-    title="Gallery"
-    blurb="Artwork, photography, and visual experiments — Phase IV."
+    :title="t('nav.gallery.label')"
+    :blurb="t('stubs.gallery')"
   />
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n()
+</script>

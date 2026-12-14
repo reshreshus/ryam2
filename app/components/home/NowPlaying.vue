@@ -1,12 +1,12 @@
 <template>
   <aside
     class="chip-obsidian flex w-full items-center gap-3 px-4 py-3"
-    aria-label="Now playing"
+    :aria-label="t('nowPlaying.label')"
   >
     <button
       type="button"
       class="grid size-9 shrink-0 place-items-center rounded-full border border-gold/40 text-gold-bright transition duration-300 ease-realm hover:bg-gold/15"
-      :aria-label="playing ? 'Pause' : 'Play'"
+      :aria-label="playing ? t('common.pause') : t('common.play')"
       @click="playing = !playing"
     >
       <Pause v-if="playing" class="size-4" :stroke-width="1.8" />
@@ -15,7 +15,7 @@
 
     <div class="min-w-0 flex-1">
       <p class="font-mono text-micro uppercase tracking-[0.14em] text-lavender-muted">
-        Now playing
+        {{ t('nowPlaying.label') }}
       </p>
       <p class="truncate font-display text-lg text-parchment-warm">
         {{ nowPlaying.title }}
@@ -41,5 +41,6 @@
 import { Pause, Play } from '@lucide/vue'
 import { nowPlaying } from '~/utils/realms'
 
+const { t } = useI18n()
 const playing = ref(false)
 </script>

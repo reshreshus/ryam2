@@ -1,6 +1,10 @@
 <template>
   <SharedRealmStub
-    title="Quests"
-    blurb="Main quests, side quests, and real achievements — Phase III."
+    :title="t('nav.quests.label')"
+    :blurb="t('stubs.quests')"
   />
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n()
+</script>

@@ -2,7 +2,6 @@
   <section
     class="relative isolate flex min-h-[calc(100dvh-8.5rem)] flex-col justify-end overflow-hidden pb-6 pt-4 md:min-h-[calc(100dvh-7.5rem)] md:pb-8 md:pt-2"
   >
-    <!-- Full-bleed visual plane -->
     <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div
         class="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_38%,rgb(91_61_143_/_0.32),transparent_72%)]"
@@ -30,21 +29,24 @@
         </svg>
       </div>
 
+      <!-- Dual craft animates behind the portrait -->
+      <HomeCraftTwin class="z-0" />
+
       <img
         src="/images/character-portrait.webp"
         alt=""
-        class="absolute top-[-18%] left-1/2 h-[110%] w-auto max-w-none -translate-x-1/2 scale-110 object-cover object-[center_12%] opacity-[0.5] mix-blend-lighten [mask-image:radial-gradient(ellipse_48%_52%_at_50%_38%,black_18%,transparent_68%)] sm:opacity-65 md:h-[115%]"
+        class="absolute top-[-18%] left-1/2 z-10 h-[110%] w-auto max-w-none -translate-x-1/2 scale-110 object-cover object-[center_12%] opacity-[0.62] mix-blend-lighten [mask-image:radial-gradient(ellipse_42%_48%_at_50%_36%,black_28%,transparent_68%)] sm:opacity-[0.78] md:h-[115%]"
       >
 
       <div
-        class="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-void via-void/80 to-transparent"
+        class="absolute inset-x-0 bottom-0 z-20 h-[55%] bg-gradient-to-t from-void via-void/80 to-transparent"
       />
     </div>
 
     <div class="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
       <div class="max-w-xl">
         <p class="eyebrow mb-4 text-gold">
-          {{ identity.titles }}
+          {{ t('identity.titles') }}
         </p>
 
         <h1
@@ -54,7 +56,7 @@
         </h1>
 
         <p class="mt-5 max-w-md font-display text-xl italic leading-snug text-lavender md:text-2xl">
-          {{ identity.motto }}
+          {{ t('identity.motto') }}
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -62,13 +64,13 @@
             to="/workshop"
             class="inline-flex items-center justify-center border border-gold/50 bg-gold/15 px-5 py-2.5 font-sans text-sm font-medium tracking-wide text-gold-bright no-underline transition duration-300 ease-realm hover:border-gold-bright hover:bg-gold/25 hover:shadow-gold-glow"
           >
-            Explore my work
+            {{ t('home.exploreWork') }}
           </NuxtLink>
           <NuxtLink
             to="/character"
             class="inline-flex items-center justify-center border border-lavender/30 bg-transparent px-5 py-2.5 font-sans text-sm tracking-wide text-lavender no-underline transition duration-300 ease-realm hover:border-lavender/60 hover:text-parchment"
           >
-            Meet the character
+            {{ t('home.meetCharacter') }}
           </NuxtLink>
         </div>
       </div>
@@ -83,4 +85,6 @@
 
 <script setup lang="ts">
 import { identity } from '~/utils/realms'
+
+const { t } = useI18n()
 </script>

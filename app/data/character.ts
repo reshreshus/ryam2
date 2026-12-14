@@ -14,19 +14,17 @@ import {
   Target,
   Terminal,
 } from '@lucide/vue'
+import type { RealmId } from '~/utils/realms'
 
-export interface RealmReference {
-  label: string
+export interface AttributeRelated {
+  realmId: RealmId
   to: string
 }
 
 export interface Attribute {
   id: string
-  name: string
-  meaning: string
   icon: Component
-  evidence: string[]
-  related?: RealmReference[]
+  related?: AttributeRelated[]
 }
 
 export type SkillStatus = 'core' | 'learning'
@@ -38,12 +36,11 @@ export interface Skill {
 
 export interface SkillGroup {
   id: string
-  label: string
   skills: Skill[]
 }
 
 export interface Interest {
-  label: string
+  id: string
   icon: Component
 }
 
@@ -58,9 +55,6 @@ export interface ExperienceEntry {
 
 export const profile = {
   portrait: '/images/character-portrait.webp',
-  portraitAlt: 'RYAM holding a mechanical keyboard, framed as a mystic tarot card',
-  lore: 'A seeker of knowledge, builder of worlds, and a dreamer of balance. RYAM walks the path between logic and intuition, turning ideas into reality.',
-  summary: 'Full-stack web developer working primarily with Vue, Nuxt, and TypeScript. Currently learning Rust by building WAIFu, a multi-AI desktop chat application with Tauri.',
   coreStack: ['Vue 3', 'Nuxt', 'TypeScript', 'Tauri', 'Rust'],
   cvUrl: null as string | null,
 }
@@ -68,77 +62,41 @@ export const profile = {
 export const attributes: Attribute[] = [
   {
     id: 'intelligence',
-    name: 'Intelligence',
-    meaning: 'Knowledge and problem-solving',
     icon: Brain,
-    evidence: [
-      'Designing a multi-provider AI chat architecture for WAIFu',
-      'Studying computer science fundamentals alongside web work',
-    ],
-    related: [{ label: 'Knowledge Garden', to: '/knowledge' }],
+    related: [{ realmId: 'knowledge', to: '/knowledge' }],
   },
   {
     id: 'creativity',
-    name: 'Creativity',
-    meaning: 'Art, music, and experimentation',
     icon: Palette,
-    evidence: [
-      'Hand-drew the original RYAM concept this realm grew from',
-      'Curates psychedelic, ambient, and experimental electronic music',
-    ],
     related: [
-      { label: 'Gallery', to: '/gallery' },
-      { label: 'Soundscape', to: '/soundscape' },
+      { realmId: 'gallery', to: '/gallery' },
+      { realmId: 'soundscape', to: '/soundscape' },
     ],
   },
   {
     id: 'craftsmanship',
-    name: 'Craftsmanship',
-    meaning: 'Programming and engineering',
     icon: Hammer,
-    evidence: [
-      'Full-stack development with Vue, Nuxt, and TypeScript',
-      'Building WAIFu with Tauri, Rust, Vue 3, Pinia, and OpenRouter',
-    ],
-    related: [{ label: 'Workshop', to: '/workshop' }],
+    related: [{ realmId: 'workshop', to: '/workshop' }],
   },
   {
     id: 'wisdom',
-    name: 'Wisdom',
-    meaning: 'Accumulated experience and lessons',
     icon: Feather,
-    evidence: [
-      'Draws on philosophy and psychology as lenses for building and living',
-    ],
-    related: [{ label: 'Chronicles', to: '/chronicles' }],
+    related: [{ realmId: 'chronicles', to: '/chronicles' }],
   },
   {
     id: 'discipline',
-    name: 'Discipline',
-    meaning: 'Habits and consistency',
     icon: Target,
-    evidence: [
-      'Learning Rust by shipping a real project rather than tutorials alone',
-      'Keeps a meditation and balanced-life practice',
-    ],
-    related: [{ label: 'Quest Log', to: '/quests' }],
+    related: [{ realmId: 'quests', to: '/quests' }],
   },
   {
     id: 'exploration',
-    name: 'Exploration',
-    meaning: 'New technologies and experiences',
     icon: Compass,
-    evidence: [
-      'Daily driver: Arch Linux and Neovim, configured by hand',
-      'Exploring AI interfaces and local-first applications',
-    ],
   },
 ]
 
 export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
-    label: 'Languages',
     skills: [
       { name: 'TypeScript', status: 'core' },
       { name: 'JavaScript', status: 'core' },
@@ -147,7 +105,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'frontend',
-    label: 'Frontend',
     skills: [
       { name: 'Vue 3', status: 'core' },
       { name: 'Nuxt', status: 'core' },
@@ -157,7 +114,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'backend-desktop',
-    label: 'Backend & Desktop',
     skills: [
       { name: 'Node.js', status: 'core' },
       { name: 'Nitro', status: 'core' },
@@ -166,7 +122,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'ai',
-    label: 'AI',
     skills: [
       { name: 'OpenRouter', status: 'core' },
       { name: 'LLM interfaces', status: 'learning' },
@@ -174,7 +129,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'environment',
-    label: 'Environment',
     skills: [
       { name: 'Arch Linux', status: 'core' },
       { name: 'Neovim', status: 'core' },
@@ -184,14 +138,14 @@ export const skillGroups: SkillGroup[] = [
 ]
 
 export const interests: Interest[] = [
-  { label: 'Linux & open source', icon: Terminal },
-  { label: 'Software architecture', icon: Code },
-  { label: 'Music & sound', icon: Music },
-  { label: 'Tarot & mysticism', icon: Moon },
-  { label: 'Anime & art', icon: Palette },
-  { label: 'Nature & psychedelia', icon: Leaf },
-  { label: 'Explore · Learn · Build', icon: InfinityIcon },
-  { label: 'A balanced life', icon: Scale },
+  { id: 'linux', icon: Terminal },
+  { id: 'architecture', icon: Code },
+  { id: 'music', icon: Music },
+  { id: 'tarot', icon: Moon },
+  { id: 'anime', icon: Palette },
+  { id: 'nature', icon: Leaf },
+  { id: 'explore', icon: InfinityIcon },
+  { id: 'balance', icon: Scale },
 ]
 
 export const experience: ExperienceEntry[] = []

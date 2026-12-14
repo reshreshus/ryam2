@@ -170,4 +170,62 @@
   .chip-obsidian {
     @apply border border-violet/40 bg-indigo-deep/75 text-parchment shadow-panel backdrop-blur-md;
   }
+
+  .prose-realm {
+    @apply text-body text-lavender;
+
+    & > * + * {
+      @apply mt-5;
+    }
+
+    & h2 {
+      @apply mt-12 font-display text-title text-parchment-warm;
+    }
+
+    & h3 {
+      @apply mt-8 font-display text-heading text-parchment-warm;
+    }
+
+    & h2 a,
+    & h3 a {
+      @apply text-inherit no-underline;
+    }
+
+    & a {
+      @apply text-gold-bright underline decoration-gold/40 underline-offset-4 transition hover:decoration-gold-bright;
+    }
+
+    & strong {
+      @apply font-semibold text-parchment;
+    }
+
+    & ul,
+    & ol {
+      @apply flex flex-col gap-2 pl-5;
+    }
+
+    & ul {
+      @apply list-disc marker:text-gold/70;
+    }
+
+    & ol {
+      @apply list-decimal marker:font-mono marker:text-gold/70;
+    }
+
+    & blockquote {
+      @apply border-l-2 border-gold/50 pl-5 font-display text-xl italic text-parchment;
+    }
+
+    & :not(pre) > code {
+      @apply rounded-sm bg-indigo/60 px-1.5 py-0.5 font-mono text-[0.85em] text-peach;
+    }
+
+    & pre {
+      @apply overflow-x-auto rounded-md border border-violet/35 p-4 font-mono text-caption;
+    }
+
+    & hr {
+      @apply border-violet/30;
+    }
+  }
 }

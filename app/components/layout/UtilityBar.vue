@@ -1,12 +1,12 @@
 <template>
-  <div class="flex items-center gap-4 text-lavender-muted">
+  <div class="flex items-center gap-3 text-lavender-muted sm:gap-4">
     <div class="flex items-center gap-2">
       <span
         class="size-2 rounded-full bg-online shadow-[0_0_10px_var(--color-online)] animate-pulse-glow"
         aria-hidden="true"
       />
       <span class="font-mono text-micro uppercase tracking-[0.14em] text-online">
-        {{ currentFocus.status }}
+        {{ t('status.online') }}
       </span>
     </div>
 
@@ -17,12 +17,14 @@
       {{ clock }}
     </time>
 
+    <LayoutLocaleSwitcher />
+
     <a
       :href="identity.github"
       target="_blank"
       rel="noopener noreferrer"
       class="rounded-md p-1.5 text-lavender transition duration-300 ease-realm hover:bg-indigo/50 hover:text-gold-bright"
-      aria-label="GitHub"
+      :aria-label="t('common.github')"
     >
       <svg viewBox="0 0 24 24" class="size-[18px]" fill="currentColor" aria-hidden="true">
         <path
@@ -34,15 +36,16 @@
 </template>
 
 <script setup lang="ts">
-import { currentFocus, identity } from '~/utils/realms'
+import { identity } from '~/utils/realms'
 
-// Visitor-local time: must stay null during SSR so server and client markup match.
+const { t, locale } = useI18n()
+
 const now = ref<Date | null>(null)
 let timer: ReturnType<typeof setInterval> | undefined
 
 const clock = computed(() =>
   now.value
-    ? new Intl.DateTimeFormat('en-GB', {
+    ? new Intl.DateTimeFormat(locale.value === 'ru' ? 'ru-RU' : 'en-GB', {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,

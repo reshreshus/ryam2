@@ -25,10 +25,12 @@
     v-else
     class="rounded-panel border border-dashed border-violet/40 px-5 py-6 text-sm text-lavender-muted"
   >
-    The chronicle of past roles is still being written.
+    {{ t('character.experience.empty') }}
   </p>
 </template>
 
 <script setup lang="ts">
 import { experience } from '~/data/character'
+
+const { t } = useI18n()
 </script>

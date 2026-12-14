@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "siteDescription": "RYAM — Creator · Full-stack Developer · Dreamer. A personal digital realm."
+  },
+  "lang": {
+    "switcher": "Language",
+    "en": "EN",
+    "ru": "RU"
+  },
+  "common": {
+    "github": "GitHub",
+    "online": "Online",
+    "play": "Play",
+    "pause": "Pause",
+    "learning": "learning",
+    "featured": "Featured",
+    "source": "Source",
+    "liveDemo": "Live demo",
+    "returnHome": "← Return to the entrance",
+    "realm": "Realm"
+  },
+  "identity": {
+    "titles": "Creator · Full-stack Developer · Dreamer",
+    "motto": "To create is to dream, to dream is to live.",
+    "role": "Full-stack Developer"
+  },
+  "status": {
+    "online": "Online",
+    "mode": "Focus Mode",
+    "currentFocus": "Current focus",
+    "buildingWaifu": "Building WAIFu",
+    "waifuSummary": "A multi-AI chat application with Tauri and Rust."
+  },
+  "nowPlaying": {
+    "label": "Now playing"
+  },
+  "nav": {
+    "realms": "Realms",
+    "shortcuts": "Realm shortcuts",
+    "character": { "label": "Character", "blurb": "About me" },
+    "workshop": { "label": "Workshop", "blurb": "Projects" },
+    "knowledge": { "label": "Knowledge", "blurb": "Explore" },
+    "chronicles": { "label": "Chronicles", "blurb": "Blog" },
+    "gallery": { "label": "Gallery", "blurb": "Art" },
+    "soundscape": { "label": "Soundscape", "blurb": "Music" },
+    "quests": { "label": "Quests", "blurb": "Goals" },
+    "market": { "label": "Market", "blurb": "Creations" }
+  },
+  "home": {
+    "exploreWork": "Explore my work",
+    "meetCharacter": "Meet the character",
+    "craft": {
+      "code": "Writing code",
+      "sketch": "Drawing form"
+    }
+  },
+  "character": {
+    "eyebrow": "Character",
+    "quickResume": "Quick résumé",
+    "downloadCv": "Download CV",
+    "cvSoon": "CV PDF coming soon",
+    "portraitAlt": "RYAM holding a mechanical keyboard, framed as a mystic tarot card",
+    "lore": "A seeker of knowledge, builder of worlds, and a dreamer of balance. RYAM walks the path between logic and intuition, turning ideas into reality.",
+    "summary": "Full-stack web developer working primarily with Vue, Nuxt, and TypeScript. Currently learning Rust by building WAIFu, a multi-AI desktop chat application with Tauri.",
+    "seoTitle": "Character · RYAM",
+    "attributes": {
+      "eyebrow": "Attributes",
+      "title": "What the character is made of"
+    },
+    "skills": {
+      "eyebrow": "Skills",
+      "title": "Technologies"
+    },
+    "experience": {
+      "eyebrow": "Experience",
+      "title": "The path so far",
+      "empty": "The chronicle of past roles is still being written."
+    },
+    "interests": {
+      "eyebrow": "Interests",
+      "title": "Beyond the code"
+    },
+    "attribute": {
+      "intelligence": {
+        "name": "Intelligence",
+        "meaning": "Knowledge and problem-solving",
+        "evidence": [
+          "Designing a multi-provider AI chat architecture for WAIFu",
+          "Studying computer science fundamentals alongside web work"
+        ]
+      },
+      "creativity": {
+        "name": "Creativity",
+        "meaning": "Art, music, and experimentation",
+        "evidence": [
+          "Hand-drew the original RYAM concept this realm grew from",
+          "Curates psychedelic, ambient, and experimental electronic music"
+        ]
+      },
+      "craftsmanship": {
+        "name": "Craftsmanship",
+        "meaning": "Programming and engineering",
+        "evidence": [
+          "Full-stack development with Vue, Nuxt, and TypeScript",
+          "Building WAIFu with Tauri, Rust, Vue 3, Pinia, and OpenRouter"
+        ]
+      },
+      "wisdom": {
+        "name": "Wisdom",
+        "meaning": "Accumulated experience and lessons",
+        "evidence": [
+          "Draws on philosophy and psychology as lenses for building and living"
+        ]
+      },
+      "discipline": {
+        "name": "Discipline",
+        "meaning": "Habits and consistency",
+        "evidence": [
+          "Learning Rust by shipping a real project rather than tutorials alone",
+          "Keeps a meditation and balanced-life practice"
+        ]
+      },
+      "exploration": {
+        "name": "Exploration",
+        "meaning": "New technologies and experiences",
+        "evidence": [
+          "Daily driver: Arch Linux and Neovim, configured by hand",
+          "Exploring AI interfaces and local-first applications"
+        ]
+      }
+    },
+    "related": {
+      "knowledge": "Knowledge Garden",
+      "gallery": "Gallery",
+      "soundscape": "Soundscape",
+      "workshop": "Workshop",
+      "chronicles": "Chronicles",
+      "quests": "Quest Log"
+    },
+    "skillGroups": {
+      "languages": "Languages",
+      "frontend": "Frontend",
+      "backend-desktop": "Backend & Desktop",
+      "ai": "AI",
+      "environment": "Environment"
+    },
+    "interest": {
+      "linux": "Linux & open source",
+      "architecture": "Software architecture",
+      "music": "Music & sound",
+      "tarot": "Tarot & mysticism",
+      "anime": "Anime & art",
+      "nature": "Nature & psychedelia",
+      "explore": "Explore · Learn · Build",
+      "balance": "A balanced life"
+    }
+  },
+  "workshop": {
+    "eyebrow": "Workshop",
+    "title": "Things built by hand",
+    "intro": "Software, experiments, and tools — each with its stack, its story, and the knowledge it grew from.",
+    "empty": "The workbench is empty for now.",
+    "seoTitle": "Workshop · RYAM",
+    "seoDescription": "Projects, experiments, and engineering craft by RYAM.",
+    "viewProject": "View project",
+    "stack": "Stack",
+    "relatedChronicles": "Related chronicles",
+    "knowledgeThreads": "Knowledge threads",
+    "notFound": "Project not found",
+    "status": {
+      "active": "In progress",
+      "completed": "Completed",
+      "paused": "Paused",
+      "archived": "Archived"
+    }
+  },
+  "chronicles": {
+    "eyebrow": "Chronicles",
+    "title": "Stories from the path",
+    "intro": "Development logs, lessons, and reflections — less a feed, more a growing record of how the work unfolds.",
+    "empty": "The chronicles are waiting to be written.",
+    "seoTitle": "Chronicles · RYAM",
+    "seoDescription": "Development logs, lessons, and reflections by RYAM.",
+    "read": "Read chronicle",
+    "tags": "Tags",
+    "relatedProjects": "Related projects",
+    "knowledgeThreads": "Knowledge threads",
+    "notFound": "Chronicle not found",
+    "category": {
+      "dev-log": "Dev log",
+      "tutorial": "Tutorial",
+      "discovery": "Discovery",
+      "philosophy": "Philosophy",
+      "reflection": "Reflection",
+      "creative": "Creative"
+    }
+  },
+  "stubs": {
+    "knowledge": "The garden of interconnected ideas — tree and graph arrive in later phases.",
+    "gallery": "Artwork, photography, and visual experiments — Phase IV.",
+    "soundscape": "Curated music, playlists, and listening notes — Phase IV.",
+    "quests": "Main quests, side quests, and real achievements — Phase III.",
+    "market": "Digital goods and creations — later development phase."
+  }
+}

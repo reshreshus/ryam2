@@ -1,6 +1,10 @@
 <template>
   <SharedRealmStub
-    title="Market"
-    blurb="Digital goods and creations — later development phase."
+    :title="t('nav.market.label')"
+    :blurb="t('stubs.market')"
   />
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n()
+</script>

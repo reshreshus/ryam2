@@ -3,7 +3,7 @@
     <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
       <div v-for="group in skillGroups" :key="group.id">
         <dt class="eyebrow mb-2">
-          {{ group.label }}
+          {{ t(`character.skillGroups.${group.id}`) }}
         </dt>
         <dd class="flex flex-wrap gap-2">
           <span
@@ -18,7 +18,7 @@
             <span
               v-if="skill.status === 'learning'"
               class="text-[0.6rem] uppercase tracking-[0.12em] text-lavender-muted"
-            >learning</span>
+            >{{ t('common.learning') }}</span>
           </span>
         </dd>
       </div>
@@ -28,4 +28,6 @@
 
 <script setup lang="ts">
 import { skillGroups } from '~/data/character'
+
+const { t } = useI18n()
 </script>

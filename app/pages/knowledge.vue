@@ -1,6 +1,10 @@
 <template>
   <SharedRealmStub
-    title="Knowledge"
-    blurb="The garden of interconnected ideas — tree and graph arrive in later phases."
+    :title="t('nav.knowledge.label')"
+    :blurb="t('stubs.knowledge')"
   />
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n()
+</script>

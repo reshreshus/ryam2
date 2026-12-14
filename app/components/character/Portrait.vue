@@ -9,7 +9,7 @@
     >
       <img
         :src="profile.portrait"
-        :alt="profile.portraitAlt"
+        :alt="t('character.portraitAlt')"
         width="900"
         height="1200"
         class="block h-auto w-full rounded-[0.7rem]"
@@ -20,4 +20,6 @@
 
 <script setup lang="ts">
 import { profile } from '~/data/character'
+
+const { t } = useI18n()
 </script>

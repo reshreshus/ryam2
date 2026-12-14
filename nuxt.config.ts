@@ -5,9 +5,38 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  modules: ['@nuxt/fonts'],
+  modules: ['@nuxt/fonts', '@nuxt/content', '@nuxtjs/i18n'],
 
   css: ['~/assets/css/main.css'],
+
+  content: {
+    experimental: {
+      sqliteConnector: 'native',
+    },
+    build: {
+      markdown: {
+        highlight: {
+          theme: 'tokyo-night',
+        },
+      },
+    },
+  },
+
+  i18n: {
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
+    ],
+    defaultLocale: 'en',
+    strategy: 'no_prefix',
+    lazy: true,
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'ryam_locale',
+      fallbackLocale: 'en',
+      redirectOn: 'root',
+    },
+  },
 
   vite: {
     plugins: [tailwindcss()],
@@ -40,12 +69,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'RYAM',
-      htmlAttrs: { lang: 'en' },
       meta: [
-        {
-          name: 'description',
-          content: 'RYAM — Creator · Full-stack Developer · Dreamer. A personal digital realm.',
-        },
         { name: 'theme-color', content: '#0b0614' },
       ],
     },

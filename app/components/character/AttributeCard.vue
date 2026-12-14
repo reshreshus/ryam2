@@ -11,18 +11,18 @@
       </span>
       <div>
         <h3 class="font-display text-heading text-parchment-warm">
-          {{ attribute.name }}
+          {{ t(`character.attribute.${attribute.id}.name`) }}
         </h3>
         <p class="font-mono text-micro uppercase tracking-[0.14em] text-lavender-muted">
-          {{ attribute.meaning }}
+          {{ t(`character.attribute.${attribute.id}.meaning`) }}
         </p>
       </div>
     </header>
 
     <ul class="flex flex-col gap-2 text-sm text-lavender">
       <li
-        v-for="item in attribute.evidence"
-        :key="item"
+        v-for="(item, index) in evidence"
+        :key="index"
         class="flex gap-2.5"
       >
         <span class="mt-2 size-1 shrink-0 rotate-45 bg-gold/70" aria-hidden="true" />
@@ -37,7 +37,7 @@
         :to="link.to"
         class="inline-flex items-center gap-1 font-mono text-micro uppercase tracking-[0.12em] text-gold no-underline transition hover:text-gold-bright"
       >
-        {{ link.label }}
+        {{ t(`character.related.${link.realmId}`) }}
         <ArrowUpRight class="size-3" :stroke-width="1.8" aria-hidden="true" />
       </NuxtLink>
     </footer>
@@ -48,7 +48,15 @@
 import { ArrowUpRight } from '@lucide/vue'
 import type { Attribute } from '~/data/character'
 
-defineProps<{
+const props = defineProps<{
   attribute: Attribute
 }>()
+
+const { t, tm, rt } = useI18n()
+
+const evidence = computed(() => {
+  const messages = tm(`character.attribute.${props.attribute.id}.evidence`)
+  if (!Array.isArray(messages)) return [] as string[]
+  return messages.map(item => rt(item as string))
+})
 </script>

@@ -1,7 +1,7 @@
 <template>
   <aside
     class="pointer-events-none fixed top-1/2 left-3 z-20 hidden -translate-y-1/2 lg:block"
-    aria-label="Realm shortcuts"
+    :aria-label="t('nav.shortcuts')"
   >
     <ul
       class="pointer-events-auto flex flex-col gap-2 rounded-panel border border-violet/35 bg-indigo-deep/55 p-2 backdrop-blur-md"
@@ -10,9 +10,9 @@
         <NuxtLink
           :to="realm.to"
           class="grid size-10 place-items-center rounded-md text-lavender-muted transition duration-300 ease-realm hover:bg-indigo/60 hover:text-gold-bright"
-          active-class="!text-gold-bright bg-indigo/50 shadow-violet-glow"
-          :title="realm.label"
-          :aria-label="realm.label"
+          :class="isActive(realm.to) && '!text-gold-bright bg-indigo/50 shadow-violet-glow'"
+          :title="t(`nav.${realm.id}.label`)"
+          :aria-label="t(`nav.${realm.id}.label`)"
         >
           <component
             :is="realm.icon"
@@ -28,4 +28,7 @@
 
 <script setup lang="ts">
 import { realms } from '~/utils/realms'
+
+const { t } = useI18n()
+const isActive = useRealmActive()
 </script>
