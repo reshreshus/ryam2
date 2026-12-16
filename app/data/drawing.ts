@@ -23,11 +23,11 @@ export const blendOmitLayers = [
   'ruler-and-hand',
   'id-card',
   'figure-small',
+  'title-dawn',
 ] as const
 
 /** Extra horizontal shift (% of canvas) to fan side layers outward in the blend. */
 export const blendSpreadX: Record<string, number> = {
-  'title-dawn': -7.5,
   'words-sex-love-power': -6.5,
   'arm-left-lower': -5,
   microphone: -4.5,

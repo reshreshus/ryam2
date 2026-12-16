@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="460" height="120" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="80%">
+      <stop offset="0" stop-color="#12303f"/>
+      <stop offset="1" stop-color="#070f16"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- reveals the text character by character: 13 chars x 24px = 312 -->
+    <clipPath id="reveal"><rect id="clipRect" x="98" y="0" width="0" height="120"/></clipPath>
+  </defs>
+
+  <style>
+    :root { --T: 6s; }
+    text {
+      font-family: "JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+      font-size: 40px;
+    }
+    #clipRect { animation: type var(--T) infinite; }
+    @keyframes type {
+      0%   { width: 0;     animation-timing-function: steps(13, end); }
+      35%  { width: 312px; }
+      78%  { width: 312px; animation-timing-function: steps(13, end); }
+      92%  { width: 0; }
+      100% { width: 0; }
+    }
+    #cursor { animation: move var(--T) infinite, blink 1s steps(1) infinite; }
+    @keyframes move {
+      0%   { transform: translateX(0);     animation-timing-function: steps(13, end); }
+      35%  { transform: translateX(312px); }
+      78%  { transform: translateX(312px); animation-timing-function: steps(13, end); }
+      92%  { transform: translateX(0); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #clipRect { animation: none; width: 312px; }
+      #cursor { animation: none; transform: translateX(312px); }
+    }
+  </style>
+
+  <rect width="460" height="120" rx="14" fill="url(#bg)"/>
+
+  <g filter="url(#glow)">
+    <!-- prompt -->
+    <text x="50" y="76" fill="#1F9BBE" textLength="24" lengthAdjust="spacing">&gt;</text>
+    <!-- the phrase -->
+    <g clip-path="url(#reveal)">
+      <text x="98" y="76" fill="#e6faff" textLength="312" lengthAdjust="spacing" xml:space="preserve">Воля и сердце</text>
+    </g>
+    <!-- cursor -->
+    <rect id="cursor" x="98" y="44" width="14" height="42" fill="#5fe3f2"/>
+  </g>
+</svg>

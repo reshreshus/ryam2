@@ -62,15 +62,28 @@
           {{ t('identity.titles') }}
         </p>
 
-        <h1
-          class="font-display text-[clamp(3.75rem,13vw,7.25rem)] leading-[0.9] tracking-[0.1em] text-parchment-warm"
-        >
-          <span class="text-gold-glow">{{ identity.name }}</span>
+        <h1 class="m-0">
+          <span class="sr-only">{{ identity.name }}</span>
+          <img
+            src="/images/drawing/logo-animated.svg"
+            alt=""
+            class="title-mark ml-[5px] h-auto w-[min(42vw,13.5rem)] select-none opacity-80 sm:w-[min(36vw,15rem)] md:w-[16rem]"
+            draggable="false"
+            decoding="async"
+            fetchpriority="high"
+          >
         </h1>
 
-        <p class="mt-5 max-w-md font-display text-xl italic leading-snug text-lavender md:text-2xl">
+        <p class="sr-only">
           {{ t('identity.motto') }}
         </p>
+        <img
+          src="/images/drawing/text-animated.svg"
+          alt=""
+          class="mt-1 h-auto w-[min(70%,15.4rem)] select-none opacity-55 sm:w-[16.8rem]"
+          draggable="false"
+          decoding="async"
+        >
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <NuxtLink
