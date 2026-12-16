@@ -40,6 +40,7 @@ export const realms: RealmLink[] = [
 export const identity = {
   name: 'RYAM',
   github: 'https://github.com/reshreshus',
+  telegram: 'https://t.me/OmRishiArt',
 } as const
 
 export const currentFocus = {

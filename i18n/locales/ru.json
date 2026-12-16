@@ -9,6 +9,7 @@
   },
   "common": {
     "github": "GitHub",
+    "telegram": "Telegram",
     "online": "Онлайн",
     "play": "Играть",
     "pause": "Пауза",
