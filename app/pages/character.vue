@@ -1,60 +1,13 @@
 <template>
-  <div class="grid gap-12 py-6 md:py-10 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] lg:gap-14">
-    <aside class="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
-      <CharacterPortrait class="mx-auto w-full max-w-[19rem]" />
+  <div class="flex flex-col gap-16 py-4 md:py-8">
+    <section
+      class="character-hero relative isolate grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,17.5rem)] lg:items-end lg:gap-3"
+    >
+      <CharacterPortrait
+        class="character-hero__figure order-1 w-[min(100%,11rem)] justify-self-center sm:w-[min(100%,12.5rem)] lg:order-2 lg:w-auto lg:justify-self-end lg:-translate-x-10"
+      />
 
-      <section class="panel-parchment p-5" aria-labelledby="resume-heading">
-        <h2
-          id="resume-heading"
-          class="font-mono text-micro uppercase tracking-[0.16em] text-ink-soft"
-        >
-          {{ t('character.quickResume') }}
-        </h2>
-        <p class="mt-2 font-display text-heading text-ink">
-          {{ t('identity.role') }}
-        </p>
-        <ul class="mt-3 flex flex-wrap gap-1.5">
-          <li
-            v-for="tech in profile.coreStack"
-            :key="tech"
-            class="rounded-sm border border-gold-dim/40 px-2 py-0.5 font-mono text-micro text-ink-soft"
-          >
-            {{ tech }}
-          </li>
-        </ul>
-
-        <div class="mt-5 flex flex-col gap-2">
-          <a
-            v-if="profile.cvUrl"
-            :href="profile.cvUrl"
-            download
-            class="inline-flex items-center justify-center gap-2 border border-ink/80 bg-ink px-4 py-2 text-sm font-medium text-parchment-warm no-underline transition duration-300 ease-realm hover:bg-ink-soft"
-          >
-            <Download class="size-4" :stroke-width="1.8" aria-hidden="true" />
-            {{ t('character.downloadCv') }}
-          </a>
-          <p
-            v-else
-            class="inline-flex items-center justify-center gap-2 border border-dashed border-ink/30 px-4 py-2 text-sm text-ink-soft"
-          >
-            <FileText class="size-4" :stroke-width="1.8" aria-hidden="true" />
-            {{ t('character.cvSoon') }}
-          </p>
-          <a
-            :href="identity.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 border border-ink/25 px-4 py-2 text-sm text-ink no-underline transition duration-300 ease-realm hover:border-ink/60"
-          >
-            {{ t('common.github') }}
-            <ArrowUpRight class="size-4" :stroke-width="1.8" aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-    </aside>
-
-    <div class="flex min-w-0 flex-col gap-16">
-      <header>
+      <header class="relative z-10 order-2 max-w-xl lg:order-1 lg:py-6">
         <p class="eyebrow mb-3 text-gold">
           {{ t('character.eyebrow') }}
         </p>
@@ -85,8 +38,56 @@
             {{ t('status.buildingWaifu') }}
           </p>
         </div>
-      </header>
 
+        <div class="mt-8">
+          <p class="font-mono text-micro uppercase tracking-[0.16em] text-lavender-muted">
+            {{ t('character.quickResume') }}
+          </p>
+          <p class="mt-2 font-display text-heading text-parchment-warm">
+            {{ t('identity.role') }}
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            <li
+              v-for="tech in profile.coreStack"
+              :key="tech"
+              class="rounded-sm border border-gold-dim/40 px-2 py-0.5 font-mono text-micro text-lavender"
+            >
+              {{ tech }}
+            </li>
+          </ul>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a
+              v-if="profile.cvUrl"
+              :href="profile.cvUrl"
+              download
+              class="inline-flex items-center justify-center gap-2 border border-gold/50 bg-gold/15 px-4 py-2 text-sm font-medium text-gold-bright no-underline transition duration-300 ease-realm hover:border-gold-bright hover:bg-gold/25"
+            >
+              <Download class="size-4" :stroke-width="1.8" aria-hidden="true" />
+              {{ t('character.downloadCv') }}
+            </a>
+            <p
+              v-else
+              class="inline-flex items-center justify-center gap-2 border border-dashed border-lavender/35 px-4 py-2 text-sm text-lavender-muted"
+            >
+              <FileText class="size-4" :stroke-width="1.8" aria-hidden="true" />
+              {{ t('character.cvSoon') }}
+            </p>
+            <a
+              :href="identity.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 border border-lavender/30 px-4 py-2 text-sm text-lavender no-underline transition duration-300 ease-realm hover:border-lavender/60 hover:text-parchment"
+            >
+              {{ t('common.github') }}
+              <ArrowUpRight class="size-4" :stroke-width="1.8" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </header>
+    </section>
+
+    <div class="flex min-w-0 flex-col gap-16">
       <section aria-labelledby="attributes-heading">
         <SharedSectionHeading
           id="attributes-heading"
@@ -144,3 +145,15 @@ useSeoMeta({
   description: () => t('character.summary'),
 })
 </script>
+
+<style scoped>
+@media (min-width: 1024px) {
+  .character-hero__figure :deep(.character-portrait__img) {
+    width: auto;
+    height: auto;
+    max-height: min(calc(100dvh - 16rem), 39.5rem);
+    max-width: min(100%, 16.5rem);
+    margin-left: auto;
+  }
+}
+</style>

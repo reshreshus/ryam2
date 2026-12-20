@@ -54,7 +54,7 @@ export interface ExperienceEntry {
 }
 
 export const profile = {
-  portrait: '/images/character-portrait.webp',
+  portrait: '/images/character-cutout.png',
   coreStack: ['Vue 3', 'Nuxt', 'TypeScript', 'Tauri', 'Rust'],
   cvUrl: null as string | null,
 }
