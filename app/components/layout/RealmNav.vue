@@ -1,6 +1,6 @@
 <template>
   <nav
-    class="border-t border-violet/30 bg-midnight/70 backdrop-blur-md"
+    class="border-t border-violet/30 bg-midnight/90 md:bg-midnight/70 md:backdrop-blur-md"
     :aria-label="t('nav.realms')"
   >
     <ul

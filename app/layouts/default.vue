@@ -1,14 +1,14 @@
 <template>
   <div class="realm-bg realm-grain relative min-h-dvh overflow-clip">
     <div
-      class="pointer-events-none absolute inset-0 animate-drift opacity-70"
+      class="pointer-events-none absolute inset-0 opacity-70 md:animate-drift"
       aria-hidden="true"
     >
       <div
-        class="absolute -top-24 left-1/2 size-[42rem] -translate-x-1/2 rounded-full bg-violet/20 blur-3xl"
+        class="absolute -top-24 left-1/2 size-[42rem] -translate-x-1/2 rounded-full bg-violet/20 blur-2xl md:blur-3xl"
       />
       <div
-        class="absolute right-0 bottom-0 size-[28rem] translate-x-1/4 translate-y-1/4 rounded-full bg-gold/10 blur-3xl"
+        class="absolute right-0 bottom-0 size-[28rem] translate-x-1/4 translate-y-1/4 rounded-full bg-gold/10 blur-2xl md:blur-3xl"
       />
     </div>
 

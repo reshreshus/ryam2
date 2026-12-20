@@ -5,7 +5,7 @@
   >
     <!-- Code being written — ghosts from behind the left shoulder -->
     <div
-      class="absolute top-[18%] left-[max(0.5rem,calc(50%-28rem))] w-[min(42vw,17rem)] -rotate-2 opacity-40 mix-blend-screen sm:top-[14%] sm:opacity-50 md:left-[max(1rem,calc(50%-30rem))]"
+      class="absolute top-[18%] left-[max(0.5rem,calc(50%-28rem))] w-[min(42vw,17rem)] -rotate-2 opacity-40 sm:top-[14%] sm:opacity-50 md:left-[max(1rem,calc(50%-30rem))] md:mix-blend-screen"
     >
       <pre class="font-mono text-[0.62rem] leading-relaxed text-lavender/85 sm:text-[0.7rem]">
         <code>
@@ -20,7 +20,7 @@
           >{{ token.text }}</span></span>
           <span
             class="inline-block w-[0.55em] translate-y-px bg-gold-bright/70 align-baseline"
-            :class="reducedMotion ? 'opacity-40' : 'animate-caret'"
+            :class="reducedMotion || liteMotion ? 'opacity-40' : 'animate-caret'"
           >&nbsp;</span>
         </code>
       </pre>
@@ -28,7 +28,7 @@
 
     <!-- Hand drawing — ghosts from behind the right shoulder -->
     <div
-      class="absolute top-[20%] [max(2.5rem,calc(50%-22rem))] w-[min(38vw,15rem)] rotate-2 opacity-40 mix-blend-screen sm:top-[5%] sm:opacity-50 md:right-[max(1rem,calc(50%-28.5rem))]"
+      class="absolute top-[20%] [max(2.5rem,calc(50%-22rem))] w-[min(38vw,15rem)] rotate-2 opacity-40 sm:top-[5%] sm:opacity-50 md:right-[max(1rem,calc(50%-28.5rem))] md:mix-blend-screen"
     >
       <svg
         viewBox="0 0 160 120"
@@ -83,7 +83,7 @@
           />
         </g>
         <g
-          v-if="!reducedMotion"
+          v-if="!reducedMotion && !liteMotion"
           class="transition-transform duration-100 ease-linear"
           :transform="`translate(${pencil.x}, ${pencil.y})`"
         >
@@ -111,6 +111,7 @@ const source = [
 ] as const
 
 const reducedMotion = ref(false)
+const liteMotion = ref(false)
 const charCount = ref(0)
 const drawProgress = ref(0)
 const pencil = ref({ x: 80, y: 14 })
@@ -142,7 +143,7 @@ const strokeStarts = strokeLengths.reduce<number[]>((acc, len, i) => {
 const totalStroke = strokeLengths.reduce((a, b) => a + b, 0)
 
 function strokeStyle(index: number, length: number) {
-  if (reducedMotion.value) {
+  if (reducedMotion.value || liteMotion.value) {
     return {
       strokeDasharray: `${length}`,
       strokeDashoffset: '0',
@@ -212,34 +213,44 @@ function updatePencil(progress: number) {
 
 let frame = 0
 let raf = 0
+let lastPaint = 0
 const cycleMs = 11000
 const holdMs = 1800
+const paintEveryMs = 50
+
+function showStatic() {
+  charCount.value = totalChars
+  drawProgress.value = 1
+  updatePencil(1)
+}
 
 function tick(now: number) {
   if (!frame) frame = now
+  raf = requestAnimationFrame(tick)
+
+  if (now - lastPaint < paintEveryMs) return
+  lastPaint = now
+
   const elapsed = (now - frame) % (cycleMs + holdMs)
 
   if (elapsed < cycleMs) {
     const p = elapsed / cycleMs
     const eased = 1 - (1 - p) ** 2.2
-    charCount.value = Math.floor(eased * totalChars)
+    const nextChars = Math.floor(eased * totalChars)
+    if (nextChars !== charCount.value) charCount.value = nextChars
     drawProgress.value = eased
     updatePencil(eased)
   }
-  else {
-    charCount.value = totalChars
-    drawProgress.value = 1
-    updatePencil(1)
+  else if (charCount.value !== totalChars || drawProgress.value !== 1) {
+    showStatic()
   }
-
-  raf = requestAnimationFrame(tick)
 }
 
 onMounted(() => {
   reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reducedMotion.value) {
-    charCount.value = totalChars
-    drawProgress.value = 1
+  liteMotion.value = window.matchMedia('(max-width: 767px)').matches
+  if (reducedMotion.value || liteMotion.value) {
+    showStatic()
     return
   }
   raf = requestAnimationFrame(tick)

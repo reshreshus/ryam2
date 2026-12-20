@@ -13,7 +13,19 @@
       class="drawing-bloom absolute inset-0"
     />
 
+    <img
+      v-if="flatSrc && !desktopLayers"
+      :src="flatSrc"
+      alt=""
+      width="964"
+      height="1280"
+      class="drawing-flat absolute top-[-10%] left-1/2 h-[128%] w-auto max-w-none origin-center -translate-x-1/2 scale-[1.08] opacity-90"
+      draggable="false"
+      decoding="async"
+    >
+
     <div
+      v-if="!flatSrc || desktopLayers"
       class="drawing-art absolute top-[-10%] left-1/2 h-[128%] w-auto max-w-none origin-center -translate-x-1/2 scale-[1.08]"
       :style="{ aspectRatio: `${drawingCanvas.width} / ${drawingCanvas.height}` }"
     >
@@ -48,25 +60,41 @@ const props = withDefaults(defineProps<{
   mask?: 'default' | 'wide'
   /** Extra left offset per layer name, in % of canvas width */
   spreadX?: Record<string, number>
+  /** Single flattened image used on small screens instead of stacked layers */
+  flatSrc?: string
 }>(), {
   exclude: () => [],
   bloom: 'full',
   floorFade: true,
   mask: 'default',
   spreadX: () => ({}),
+  flatSrc: '',
 })
 
 const reducedMotion = useReducedMotion()
 const ready = ref(false)
+const desktopLayers = ref(false)
+let desktopQuery: MediaQueryList | null = null
+
+function syncDesktopLayers() {
+  desktopLayers.value = desktopQuery?.matches ?? false
+}
 
 const layers = computed(() =>
   drawingLayers.filter(layer => !props.exclude.includes(layer.name)),
 )
 
 onMounted(() => {
+  desktopQuery = window.matchMedia('(min-width: 768px)')
+  syncDesktopLayers()
+  desktopQuery.addEventListener('change', syncDesktopLayers)
   requestAnimationFrame(() => {
     ready.value = true
   })
+})
+
+onBeforeUnmount(() => {
+  desktopQuery?.removeEventListener('change', syncDesktopLayers)
 })
 
 function layerStyle(layer: DrawingLayer, index: number) {
@@ -128,14 +156,29 @@ function layerStyle(layer: DrawingLayer, index: number) {
 
 .drawing-layer {
   opacity: 0;
-  will-change: opacity;
 }
 
-.mask-wide .drawing-layer {
-  filter: contrast(1.1) saturate(1.1);
+@media (max-width: 767px) {
+  .drawing-bloom {
+    opacity: 0.4;
+  }
+
+  .drawing-art,
+  .mask-wide .drawing-art {
+    mask-image: none;
+  }
+
+  .drawing-layer,
+  .drawing-layer--solid {
+    opacity: 0.9;
+  }
+
+  .drawing-layer--solid {
+    opacity: 1;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
   .is-ready .drawing-layer {
     opacity: 0.92;
   }
@@ -145,7 +188,7 @@ function layerStyle(layer: DrawingLayer, index: number) {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .is-ready .drawing-layer {
     animation: layer-flicker 1.15s steps(1, end) both;
     animation-delay: var(--enter-delay, 0ms);

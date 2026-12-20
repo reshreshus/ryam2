@@ -143,6 +143,12 @@
     mix-blend-mode: overlay;
   }
 
+  @media (max-width: 767px) {
+    .realm-grain::before {
+      display: none;
+    }
+  }
+
   .panel-parchment {
     @apply rounded-panel border border-gold-dim/35 bg-parchment/92 text-ink shadow-panel;
     background-image:
@@ -164,11 +170,11 @@
   }
 
   .chip-parchment {
-    @apply border border-gold-dim/30 bg-parchment/90 text-ink shadow-panel backdrop-blur-sm;
+    @apply border border-gold-dim/30 bg-parchment/90 text-ink shadow-panel md:backdrop-blur-sm;
   }
 
   .chip-obsidian {
-    @apply border border-violet/40 bg-indigo-deep/75 text-parchment shadow-panel backdrop-blur-md;
+    @apply border border-violet/40 bg-indigo-deep/90 text-parchment shadow-panel md:bg-indigo-deep/75 md:backdrop-blur-md;
   }
 
   .prose-realm {
