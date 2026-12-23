@@ -18,7 +18,8 @@
     "source": "Source",
     "liveDemo": "Live demo",
     "returnHome": "← Return to the entrance",
-    "realm": "Realm"
+    "realm": "Realm",
+    "resume": "Résumé"
   },
   "identity": {
     "titles": "Creator · Full-stack Developer · Dreamer",
@@ -59,7 +60,12 @@
     "eyebrow": "Character",
     "quickResume": "Quick résumé",
     "downloadCv": "Download CV",
+    "viewResume": "View résumé",
     "cvSoon": "CV PDF coming soon",
+    "projects": {
+      "eyebrow": "Selected work",
+      "title": "Production and current builds"
+    },
     "portraitAlt": "Illustrated RYAM standing in pale futuristic clothing with a hair bun and utility straps",
     "lore": "A seeker of knowledge, builder of worlds, and a dreamer of balance. RYAM walks the path between logic and intuition, turning ideas into reality.",
     "summary": "Full-stack web developer working primarily with Vue, Nuxt, and TypeScript. Currently learning Rust by building WAIFu, a multi-AI desktop chat application with Tauri.",
@@ -194,6 +200,33 @@
       "philosophy": "Philosophy",
       "reflection": "Reflection",
       "creative": "Creative"
+    }
+  },
+  "resume": {
+    "eyebrow": "Résumé",
+    "title": "Selected works",
+    "intro": "A professional profile file: shipped product work, current builds, and the stack behind them.",
+    "seoTitle": "Résumé · RYAM",
+    "seoDescription": "Full-stack résumé for RYAM, covering SWAPY in production and WAIFu in development.",
+    "download": "Download PDF",
+    "downloading": "Preparing PDF…",
+    "downloadError": "The PDF could not be prepared. You can still print this page.",
+    "print": "Print",
+    "fileLabel": "RYAM / profile file",
+    "profile": "Profile",
+    "focus": "Focus",
+    "format": "Format",
+    "selectedProjects": "Selected projects",
+    "toolkit": "Technical toolkit",
+    "approach": "Approach",
+    "contribution": "Contribution:",
+    "openProject": "Open project",
+    "viewInWorkshop": "View in workshop",
+    "footer": "RYAM — selected works",
+    "updated": "Last updated",
+    "stage": {
+      "production": "Production",
+      "development": "In development"
     }
   },
   "stubs": {

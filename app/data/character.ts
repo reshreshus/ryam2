@@ -56,7 +56,7 @@ export interface ExperienceEntry {
 export const profile = {
   portrait: '/images/character-cutout.png',
   coreStack: ['Vue 3', 'Nuxt', 'TypeScript', 'Tauri', 'Rust'],
-  cvUrl: null as string | null,
+  cvUrl: '/resume',
 }
 
 export const attributes: Attribute[] = [

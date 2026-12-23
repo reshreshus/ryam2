@@ -235,3 +235,47 @@
     }
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #f0e6d2 !important;
+    color: #1c1428 !important;
+  }
+
+  body:has(.resume-page) .realm-bg {
+    background: #f0e6d2 !important;
+  }
+
+  body:has(.resume-page) .realm-grain::before {
+    display: none !important;
+  }
+
+  body:has(.resume-page) main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #f0e6d2 !important;
+    padding: 0 !important;
+  }
+
+  .resume-section,
+  .resume-sheet article,
+  .resume-sheet section {
+    break-inside: avoid;
+  }
+
+  .resume-sheet a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

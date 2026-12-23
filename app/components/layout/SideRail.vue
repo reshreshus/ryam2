@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="pointer-events-none fixed top-1/2 left-3 z-20 hidden -translate-y-1/2 lg:block"
+    class="pointer-events-none fixed top-1/2 left-3 z-20 hidden -translate-y-1/2 print:hidden lg:block"
     :aria-label="t('nav.shortcuts')"
   >
     <ul

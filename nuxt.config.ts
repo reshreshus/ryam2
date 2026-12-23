@@ -41,7 +41,7 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
-      include: ['@lucide/vue'],
+      include: ['@lucide/vue', 'pdfmake/build/pdfmake', 'pdfmake/build/vfs_fonts'],
     },
   },
 

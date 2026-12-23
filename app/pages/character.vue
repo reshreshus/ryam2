@@ -57,22 +57,22 @@
           </ul>
 
           <div class="mt-5 flex flex-wrap gap-2">
-            <a
-              v-if="profile.cvUrl"
-              :href="profile.cvUrl"
-              download
+            <NuxtLink
+              to="/resume"
               class="inline-flex items-center justify-center gap-2 border border-gold/50 bg-gold/15 px-4 py-2 text-sm font-medium text-gold-bright no-underline transition duration-300 ease-realm hover:border-gold-bright hover:bg-gold/25"
             >
-              <Download class="size-4" :stroke-width="1.8" aria-hidden="true" />
-              {{ t('character.downloadCv') }}
-            </a>
-            <p
-              v-else
-              class="inline-flex items-center justify-center gap-2 border border-dashed border-lavender/35 px-4 py-2 text-sm text-lavender-muted"
-            >
               <FileText class="size-4" :stroke-width="1.8" aria-hidden="true" />
-              {{ t('character.cvSoon') }}
-            </p>
+              {{ t('character.viewResume') }}
+            </NuxtLink>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center gap-2 border border-lavender/30 px-4 py-2 text-sm text-lavender transition duration-300 ease-realm hover:border-lavender/60 hover:text-parchment disabled:cursor-wait disabled:opacity-70"
+              :disabled="pending"
+              @click="download"
+            >
+              <Download class="size-4" :stroke-width="1.8" aria-hidden="true" />
+              {{ pending ? t('resume.downloading') : t('character.downloadCv') }}
+            </button>
             <a
               :href="identity.github"
               target="_blank"
@@ -83,6 +83,13 @@
               <ArrowUpRight class="size-4" :stroke-width="1.8" aria-hidden="true" />
             </a>
           </div>
+          <p
+            v-if="error"
+            class="mt-3 text-sm text-peach"
+            role="alert"
+          >
+            {{ t('resume.downloadError') }}
+          </p>
         </div>
       </header>
     </section>
@@ -101,6 +108,15 @@
             :attribute="attribute"
           />
         </div>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <SharedSectionHeading
+          id="projects-heading"
+          :eyebrow="t('character.projects.eyebrow')"
+          :title="t('character.projects.title')"
+        />
+        <WorkshopSelectedProjects compact />
       </section>
 
       <section aria-labelledby="skills-heading">
@@ -139,6 +155,7 @@ import { attributes, profile } from '~/data/character'
 import { identity } from '~/utils/realms'
 
 const { t } = useI18n()
+const { pending, error, download } = useResumePdf()
 
 useSeoMeta({
   title: () => t('character.seoTitle'),

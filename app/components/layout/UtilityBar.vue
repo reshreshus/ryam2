@@ -1,11 +1,11 @@
 <template>
-  <div class="flex items-center gap-3 text-lavender-muted sm:gap-4">
+  <div class="flex items-center gap-2 text-lavender-muted sm:gap-4">
     <div class="flex items-center gap-2">
       <span
         class="size-2 rounded-full bg-online shadow-[0_0_10px_var(--color-online)] animate-pulse-glow"
         aria-hidden="true"
       />
-      <span class="font-mono text-micro uppercase tracking-[0.14em] text-online">
+      <span class="hidden font-mono text-micro uppercase tracking-[0.14em] text-online sm:inline">
         {{ t('status.online') }}
       </span>
     </div>
@@ -16,6 +16,20 @@
     >
       {{ clock }}
     </time> -->
+
+    <NuxtLink
+      to="/resume"
+      class="rounded-md p-1.5 text-lavender no-underline transition duration-300 ease-realm hover:bg-indigo/50 hover:text-gold-bright sm:hidden"
+      :aria-label="t('common.resume')"
+    >
+      <FileText class="size-[18px]" :stroke-width="1.7" aria-hidden="true" />
+    </NuxtLink>
+    <NuxtLink
+      to="/resume"
+      class="hidden font-mono text-micro uppercase tracking-[0.14em] text-lavender no-underline transition duration-300 ease-realm hover:text-gold-bright sm:inline"
+    >
+      {{ t('common.resume') }}
+    </NuxtLink>
 
     <LayoutLocaleSwitcher />
 
@@ -50,6 +64,7 @@
 </template>
 
 <script setup lang="ts">
+import { FileText } from '@lucide/vue'
 import { identity } from '~/utils/realms'
 
 const { t, locale } = useI18n()
